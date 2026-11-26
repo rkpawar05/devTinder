@@ -1,14 +1,14 @@
 const express = require('express'); // Import the Express library
 const connectDB = require('./config/database'); // Import the Database for mongoose connection
 const app = express();  // Create an instance of the Express application , we have created a app server using express
-const User = require('./models/user'); // Import the User model
+const User = require('./models/user'); // Import the User model / schema for mongoose
+
+app.use(express.json()); // Added this middleware to parse incoming JSON requests
+
 app.post("/signup", async (req, res) => {
-    const user = new User({
-        firstName: "Virat",
-        lastName: "kohli",
-        emailId: "virat.kohli@example.com",
-        password: "cricket123",
-    })
+
+    console.log(req.body); // Log the request body to the console for debugging purposes
+    const user = new User(req.body); // we are sending the request body to the User model to create a new user instance
     try {
         await user.save();
         res.send("User Created Successfully");
@@ -16,7 +16,6 @@ app.post("/signup", async (req, res) => {
     catch (err) {
         res.status(400).send("Error Sending User", err.message);
     }
-
 })
 
 connectDB()
